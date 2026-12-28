@@ -1,0 +1,6 @@
+{
+  "name": "Krung Travel",
+  "description": "Cinematic Bangkok travel booking experience featuring sunset riverfront villas, city suites, and interactive stay discovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
