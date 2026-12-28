@@ -1,6 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { GRADIENT_THEMES, useSiteStore } from '../store/SiteStore';
 
 export function AmbientBackdrop() {
+  const { data } = useSiteStore();
+  const theme = GRADIENT_THEMES[data.settings.gradientTheme] || GRADIENT_THEMES['sunset-aurora'];
   const [scrollRatio, setScrollRatio] = useState(0);
 
   useEffect(() => {
@@ -41,46 +44,24 @@ export function AmbientBackdrop() {
       {/* Fixed full-bleed abstract mesh gradient layer */}
       <div
         aria-hidden="true"
-        className="immersive-canvas pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden transition-[background] duration-700"
+        style={{ background: theme.canvas }}
       >
-        {/* Warm apricot sunset aura */}
         <div
           className="orb-a absolute -top-[16%] -left-[12%] h-[62vw] w-[62vw] max-h-[820px] max-w-[820px] rounded-full"
-          style={{
-            background:
-              'radial-gradient(circle at 40% 40%, rgba(255, 196, 138, 0.72) 0%, rgba(248, 168, 134, 0.34) 44%, transparent 72%)',
-            filter: 'blur(68px)',
-          }}
+          style={{ background: theme.orbA, filter: 'blur(68px)' }}
         />
-
-        {/* Dusty orchid & mauve nebula */}
         <div
           className="orb-b absolute top-[4%] -right-[14%] h-[66vw] w-[66vw] max-h-[880px] max-w-[880px] rounded-full"
-          style={{
-            background:
-              'radial-gradient(circle at 52% 45%, rgba(196, 146, 206, 0.62) 0%, rgba(226, 162, 190, 0.3) 48%, transparent 74%)',
-            filter: 'blur(74px)',
-          }}
+          style={{ background: theme.orbB, filter: 'blur(74px)' }}
         />
-
-        {/* Blush rose luminous pool */}
         <div
           className="orb-c absolute top-[36%] left-[12%] h-[58vw] w-[58vw] max-h-[760px] max-w-[760px] rounded-full"
-          style={{
-            background:
-              'radial-gradient(circle at 50% 50%, rgba(250, 166, 184, 0.54) 0%, rgba(255, 202, 174, 0.28) 50%, transparent 74%)',
-            filter: 'blur(78px)',
-          }}
+          style={{ background: theme.orbC, filter: 'blur(78px)' }}
         />
-
-        {/* Cool twilight lavender-periwinkle counterbalance */}
         <div
           className="orb-d absolute -bottom-[18%] right-[8%] h-[64vw] w-[64vw] max-h-[860px] max-w-[860px] rounded-full"
-          style={{
-            background:
-              'radial-gradient(circle at 50% 50%, rgba(182, 168, 228, 0.56) 0%, rgba(228, 188, 212, 0.26) 46%, transparent 72%)',
-            filter: 'blur(76px)',
-          }}
+          style={{ background: theme.orbD, filter: 'blur(76px)' }}
         />
 
         {/* Subtle champagne-gold abstract silk ribbons */}

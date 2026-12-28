@@ -1,6 +1,7 @@
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
+import {SiteProvider} from './store/SiteStore.tsx';
 import './index.css';
 
 // Early Google Maps quota and auth error listener
@@ -19,6 +20,8 @@ console.error = (...args: unknown[]) => {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <SiteProvider>
+      <App />
+    </SiteProvider>
   </StrictMode>
 );

@@ -15,6 +15,7 @@ import {
   Shirt,
 } from 'lucide-react';
 import {ImmersiveReveal} from './AmbientBackdrop';
+import {useSiteStore} from '../store/SiteStore';
 
 interface ClienteleItem {
   name: string;
@@ -177,6 +178,8 @@ interface HotelExtrasProps {
 }
 
 export function HotelExtras({onRequestQuote}: HotelExtrasProps) {
+  const {data} = useSiteStore();
+  const vis = data.settings.sectionVisibility;
   const sidePad = {
     paddingLeft: 'clamp(20px, 9.5vw, 170px)',
     paddingRight: 'clamp(20px, 9.5vw, 170px)',
@@ -185,6 +188,7 @@ export function HotelExtras({onRequestQuote}: HotelExtrasProps) {
   return (
     <>
       {/* ───────── ESSENTIAL HOTEL POLICIES & INFO STRIP ───────── */}
+      {vis.policies && (
       <section
         aria-label="Essential hotel information"
         className="relative z-[10] border-t border-white/40 py-12"
@@ -215,8 +219,10 @@ export function HotelExtras({onRequestQuote}: HotelExtrasProps) {
           </div>
         </ImmersiveReveal>
       </section>
+      )}
 
       {/* ───────── COMPLETE HOTEL SERVICES & AMENITIES ───────── */}
+      {vis.amenities && (
       <section
         id="amenities"
         className="relative z-[10] border-t border-white/35 py-24"
@@ -258,8 +264,10 @@ export function HotelExtras({onRequestQuote}: HotelExtrasProps) {
           })}
         </div>
       </section>
+      )}
 
       {/* ───────── SPECIAL PACKAGES & EVENTS ───────── */}
+      {vis.events && (
       <section
         id="events"
         className="relative z-[10] border-t border-white/35 py-24"
@@ -324,8 +332,10 @@ export function HotelExtras({onRequestQuote}: HotelExtrasProps) {
           ))}
         </div>
       </section>
+      )}
 
       {/* ───────── OUR VALUED CLIENTELE & PARTNERS ───────── */}
+      {vis.clientele && (
       <section
         id="clienteles"
         className="relative z-[10] border-t border-white/35 py-24"
@@ -346,8 +356,8 @@ export function HotelExtras({onRequestQuote}: HotelExtrasProps) {
         </ImmersiveReveal>
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:gap-5">
-          {CLIENTELES.map((client, idx) => (
-            <ImmersiveReveal key={client.acronym} delayMs={(idx % 4) * 55}>
+          {data.clientele.map((client, idx) => (
+            <ImmersiveReveal key={client.id} delayMs={(idx % 4) * 55}>
               <div className="glass-card group flex h-full flex-col items-center justify-center rounded-[20px] p-5 text-center hover:-translate-y-1.5">
                 <div className="flex h-[96px] w-full items-center justify-center rounded-[14px] bg-white/95 p-3 shadow-sm">
                   <img
@@ -367,6 +377,7 @@ export function HotelExtras({onRequestQuote}: HotelExtrasProps) {
           ))}
         </div>
       </section>
+      )}
     </>
   );
 }

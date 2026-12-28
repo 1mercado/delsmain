@@ -29,172 +29,18 @@ import {
 import {HotelSections} from './components/HotelSections';
 import {LiveChatWidget} from './components/LiveChatWidget';
 import {AmbientBackdrop} from './components/AmbientBackdrop';
-
-const DELS_LOGO = '/assets/aistudio/dels-logo-gold_70a255c6.png';
+import {AdminConsole} from './components/AdminConsole';
+import {
+  CURRENCY_META,
+  CurrencyCode,
+  GRADIENT_THEMES,
+  RoomItem,
+  formatMoney,
+  useSiteStore,
+} from './store/SiteStore';
 
 const CLOUD_IMAGE =
   'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_6590354a-216c-40a2-9f84-93abe97dc7b1.png&w=2400&q=85';
-
-interface SlideData {
-  id: number;
-  photo: string;
-  photoPosition: string;
-  titleLines: string[];
-  titleSize: string;
-  titleLeft: string;
-  titleTop: string;
-  titleLineHeight: number;
-  captionTitle: string;
-  captionDesc: string;
-  thumbIndex: number; // 0 = top (tuk-tuk), 1 = middle (floating market), 2 = bottom (wat arun)
-}
-
-const SLIDES: SlideData[] = [
-  {
-    id: 0,
-    photo:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005348_d02f5076-330a-4062-960b-b000a310d6e4.png&w=2400&q=85',
-    photoPosition: 'center 62%',
-    titleLines: ["WELCOME TO DEL'S"],
-    titleSize: '8.25vw',
-    titleLeft: '2.6vw',
-    titleTop: 'calc(74px + 3.2vh)',
-    titleLineHeight: 0.9,
-    captionTitle: "Discover Del's",
-    captionDesc:
-      "Discover Del's Hotel's finest suites, riverfront rooms, and signature grill & restaurant dining",
-    thumbIndex: 2,
-  },
-  {
-    id: 1,
-    photo:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005347_2a7781a6-ffd1-48f1-bb19-051b67063047.png&w=2400&q=85',
-    photoPosition: 'center 55%',
-    titleLines: ['FIND PLACE TO STAY'],
-    titleSize: '8.25vw',
-    titleLeft: '2.6vw',
-    titleTop: 'calc(74px + 3.2vh)',
-    titleLineHeight: 0.9,
-    captionTitle: 'Places to stay',
-    captionDesc:
-      "Riverside teak villas, sky-high suites and quiet garden rooms at Del's Hotel",
-    thumbIndex: 1,
-  },
-  {
-    id: 2,
-    photo:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005347_73725010-6ca6-46d8-a732-fc33275a02e0.png&w=2400&q=85',
-    photoPosition: 'center 40%',
-    titleLines: ['EXPLORE', "DEL'S"],
-    titleSize: '9.6vw',
-    titleLeft: '7vw',
-    titleTop: 'calc(74px + 5vh)',
-    titleLineHeight: 0.95,
-    captionTitle: 'Grill & Dining',
-    captionDesc: "Experience signature wood-fired flavors and sunset cocktails at Del's Hotel",
-    thumbIndex: 0,
-  },
-];
-
-// Order top -> middle -> bottom
-const RAIL_THUMBS = [
-  {
-    slideId: 2,
-    alt: "Adventures near Del's Hotel",
-    src: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005347_2697af01-b81b-4c9e-bb4f-7200cb1aa1e8.png&w=400&q=85',
-  },
-  {
-    slideId: 1,
-    alt: "Floating market experience near Del's",
-    src: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005347_e2768ec3-714b-47bc-b03e-4fc6794d5dd9.png&w=400&q=85',
-  },
-  {
-    slideId: 0,
-    alt: 'Wat Arun with longtail boat',
-    src: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005347_c5667173-fd6e-4dcb-9547-6c4518e19388.png&w=400&q=85',
-  },
-];
-
-interface PropertyData {
-  id: number;
-  name: string;
-  area: string;
-  district: string;
-  price: number;
-  rating: string;
-  reviews: number;
-  photo: string;
-  category: string;
-}
-
-const PROPERTIES: PropertyData[] = [
-  {
-    id: 1,
-    name: 'Room 219 — Sapphire Loft Suite',
-    area: "Loft Suites, Del's Hotel",
-    district: 'Loft Suites',
-    price: 120,
-    rating: '4,9',
-    reviews: 142,
-    category: 'Loft Suites',
-    photo: '/assets/aistudio/premium-room-loft-blue_65d0019d.jpg',
-  },
-  {
-    id: 2,
-    name: 'Room 231 — Gold Loft Suite',
-    area: "Loft Suites, Del's Hotel",
-    district: 'Loft Suites',
-    price: 130,
-    rating: '4,9',
-    reviews: 136,
-    category: 'Loft Suites',
-    photo: '/assets/aistudio/premium-room-suite-gold_08dc1262.jpg',
-  },
-  {
-    id: 3,
-    name: 'Deluxe Amber Queen',
-    area: "Deluxe Wing, Del's Hotel",
-    district: 'Deluxe Wing',
-    price: 85,
-    rating: '4,8',
-    reviews: 128,
-    category: 'Deluxe Rooms',
-    photo: '/assets/aistudio/premium-room-deluxe-emerald_5d092cc9.jpg',
-  },
-  {
-    id: 4,
-    name: 'Premier Taupe Deluxe',
-    area: "Deluxe Wing, Del's Hotel",
-    district: 'Deluxe Wing',
-    price: 90,
-    rating: '4,8',
-    reviews: 119,
-    category: 'Deluxe Rooms',
-    photo: '/assets/aistudio/premium-room-deluxe-tan_51d7d42c.jpg',
-  },
-  {
-    id: 5,
-    name: 'Deluxe Rose Queen',
-    area: "Premier Floor, Del's Hotel",
-    district: 'Premier Floor',
-    price: 88,
-    rating: '4,9',
-    reviews: 124,
-    category: 'Deluxe Rooms',
-    photo: '/assets/aistudio/premium-room-pink_20a0dff9.jpg',
-  },
-  {
-    id: 6,
-    name: 'Premier Turquoise Deluxe',
-    area: "Premier Floor, Del's Hotel",
-    district: 'Premier Floor',
-    price: 95,
-    rating: '4,9',
-    reviews: 131,
-    category: 'Deluxe Rooms',
-    photo: '/assets/aistudio/premium-room-turquoise_428cb31d.jpg',
-  },
-];
 
 const INTERIOR_THUMBS = [
   {
@@ -292,10 +138,6 @@ function toHighResUrl(url: string): string {
   return url.replace('&w=700&', '&w=1400&');
 }
 
-function formatPrice(price: number): string {
-  return `$${price.toLocaleString('en-US')}`;
-}
-
 const CLICKABLE_SELECTOR =
   'a, button, [role="button"], .stay-card, .rail-thumb-btn, .search-field-btn, input, select';
 
@@ -369,10 +211,11 @@ function CustomCursor() {
 }
 
 interface StayCardProps {
-  property: PropertyData;
+  property: RoomItem;
+  currency: CurrencyCode;
   isLiked: boolean;
   onToggleLike: (id: number) => void;
-  onOpen: (property: PropertyData, rect: DOMRect) => void;
+  onOpen: (property: RoomItem, rect: DOMRect) => void;
   colIndex: number;
   visible: boolean;
   immediate?: boolean;
@@ -380,6 +223,7 @@ interface StayCardProps {
 
 function StayCard({
   property,
+  currency,
   isLiked,
   onToggleLike,
   onOpen,
@@ -453,7 +297,7 @@ function StayCard({
           WebkitBackdropFilter: 'blur(6px)',
         }}
       >
-        {formatPrice(property.price)}
+        {formatMoney(property.price, currency)}
         <span className="font-normal text-[#1d1a1c]/60">/night</span>
       </div>
 
@@ -506,6 +350,22 @@ function StayCard({
 }
 
 export default function App() {
+  const {data, updateSettings, addBooking, addInquiry} = useSiteStore();
+  const {settings, heroSlides} = data;
+  const vis = settings.sectionVisibility;
+  const currency = settings.currency;
+  const activeRooms = useMemo(
+    () => data.rooms.filter((r) => r.available),
+    [data.rooms]
+  );
+  const railThumbs = useMemo(
+    () =>
+      [...heroSlides]
+        .reverse()
+        .map((s) => ({slideId: s.id, alt: s.captionTitle, src: s.thumb})),
+    [heroSlides]
+  );
+
   // Viewport measurements for rail geometry
   const [viewport, setViewport] = useState({
     w: typeof window !== 'undefined' ? window.innerWidth : 1440,
@@ -557,7 +417,6 @@ export default function App() {
   const [visitorsMenuOpen, setVisitorsMenuOpen] = useState(false);
   const [visitorRole, setVisitorRole] = useState<'Visitors' | 'Hosts'>('Visitors');
   const [globeMenuOpen, setGlobeMenuOpen] = useState(false);
-  const [currency, setCurrency] = useState('USD ($)');
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [contactSent, setContactSent] = useState(false);
@@ -593,7 +452,7 @@ export default function App() {
   const [showAllStays, setShowAllStays] = useState(true);
 
   // Detail page & shared-element flight state
-  const [detailProperty, setDetailProperty] = useState<PropertyData | null>(null);
+  const [detailProperty, setDetailProperty] = useState<RoomItem | null>(null);
   const [detailMounted, setDetailMounted] = useState(false);
   const [detailShown, setDetailShown] = useState(false);
   const [detailBlocksShown, setDetailBlocksShown] = useState(false);
@@ -602,8 +461,11 @@ export default function App() {
   const [flightPhoto, setFlightPhoto] = useState<string | null>(null);
   const [activeGalleryImg, setActiveGalleryImg] = useState<string | null>(null);
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [bookedIds, setBookedIds] = useState<Record<number, boolean>>({});
+  const [bookedIds, setBookedIds] = useState<Record<number, string>>({});
   const [detailGuests, setDetailGuests] = useState(2);
+  const [guestNameInput, setGuestNameInput] = useState('');
+  const [guestPhoneInput, setGuestPhoneInput] = useState('');
+  const [guestEmailInput, setGuestEmailInput] = useState('');
   const [rateOpen, setRateOpen] = useState(false);
   const [userRating, setUserRating] = useState(5);
   const [ratingSubmitted, setRatingSubmitted] = useState(false);
@@ -613,13 +475,13 @@ export default function App() {
 
   // Preload all hero slides and cloud image for crisp wipes
   useEffect(() => {
-    SLIDES.forEach((s) => {
+    heroSlides.forEach((s) => {
       const img = new Image();
       img.src = s.photo;
     });
     const cloud = new Image();
     cloud.src = CLOUD_IMAGE;
-  }, []);
+  }, [heroSlides]);
 
   // Intro sequence timings
   useEffect(() => {
@@ -686,7 +548,7 @@ export default function App() {
 
   // Trigger initial slide visibility
   useEffect(() => {
-    SLIDES.forEach((_, idx) => {
+    heroSlides.forEach((_, idx) => {
       const wrap = slideWrapperRefs.current[idx];
       if (!wrap) return;
       if (idx === 0) {
@@ -699,7 +561,7 @@ export default function App() {
         wrap.style.zIndex = '1';
       }
     });
-  }, []);
+  }, [heroSlides.length]);
 
   // Ken Burns + subtle pointer parallax loop
   useEffect(() => {
@@ -767,7 +629,7 @@ export default function App() {
     const mist = mistBandRef.current;
 
     // Hide unrelated slide
-    SLIDES.forEach((_, idx) => {
+    heroSlides.forEach((_, idx) => {
       const w = slideWrapperRefs.current[idx];
       if (!w) return;
       if (idx === targetIdx) {
@@ -843,17 +705,17 @@ export default function App() {
 
     if (wipeRafRef.current) cancelAnimationFrame(wipeRafRef.current);
     wipeRafRef.current = requestAnimationFrame(step);
-  }, []);
+  }, [heroSlides]);
 
   // Auto advance slides every 5.2s (paused when detail page is open)
   const resetAutoTimer = useCallback(() => {
     if (autoTimerRef.current) window.clearInterval(autoTimerRef.current);
-    if (detailMounted) return;
+    if (detailMounted || heroSlides.length < 2) return;
     autoTimerRef.current = window.setInterval(() => {
-      const next = (activeSlideRef.current + 1) % SLIDES.length;
+      const next = (activeSlideRef.current + 1) % heroSlides.length;
       triggerSlideTransition(next);
     }, 5200);
-  }, [detailMounted, triggerSlideTransition]);
+  }, [detailMounted, heroSlides.length, triggerSlideTransition]);
 
   useEffect(() => {
     resetAutoTimer();
@@ -956,7 +818,7 @@ export default function App() {
 
   // Open property detail with shared-element photo flight
   const openDetail = useCallback(
-    (property: PropertyData, sourceRect: DOMRect) => {
+    (property: RoomItem, sourceRect: DOMRect) => {
       const isAlreadyOpen = detailMounted;
       setDetailProperty(property);
       setActiveGalleryImg(null);
@@ -1097,28 +959,28 @@ export default function App() {
     totalGuests === 0 ? 'Add guests' : `${totalGuests} guest${totalGuests === 1 ? '' : 's'}`;
 
   const districts = useMemo(
-    () => ["All Del's", ...Array.from(new Set(PROPERTIES.map((p) => p.district)))],
-    []
+    () => ["All Del's", ...Array.from(new Set(activeRooms.map((p) => p.district)))],
+    [activeRooms]
   );
 
   const visibleProperties = useMemo(() => {
-    if (showAllStays || selectedDistrict === "All Del's") return PROPERTIES;
-    return PROPERTIES.filter((p) => p.district === selectedDistrict);
-  }, [showAllStays, selectedDistrict]);
+    if (showAllStays || selectedDistrict === "All Del's") return activeRooms;
+    return activeRooms.filter((p) => p.district === selectedDistrict);
+  }, [showAllStays, selectedDistrict, activeRooms]);
 
   const similarProperties = useMemo(() => {
-    if (!detailProperty) return PROPERTIES.slice(0, 3);
-    return PROPERTIES.filter((p) => p.id !== detailProperty.id).slice(0, 4);
-  }, [detailProperty]);
+    if (!detailProperty) return activeRooms.slice(0, 3);
+    return activeRooms.filter((p) => p.id !== detailProperty.id).slice(0, 4);
+  }, [detailProperty, activeRooms]);
 
   const detailThumbs = useMemo(() => {
     if (!detailProperty) return INTERIOR_THUMBS;
-    const others = PROPERTIES.filter((p) => p.id !== detailProperty.id);
+    const others = activeRooms.filter((p) => p.id !== detailProperty.id);
     return others.slice(0, 3).map((p) => ({
       src: p.photo,
-      alt: `${p.name} at Del's Hotel`,
+      alt: `${p.name} at ${settings.brandName}`,
     }));
-  }, [detailProperty]);
+  }, [detailProperty, activeRooms, settings.brandName]);
 
   // Rail exact numerical geometry for smooth animated reflow
   const railGeo = useMemo(() => {
@@ -1133,7 +995,7 @@ export default function App() {
     const startY = 74 + hh * 0.085;
 
     let cursorY = startY;
-    const items = RAIL_THUMBS.map((t) => {
+    const items = railThumbs.map((t) => {
       const isActive = t.slideId === activeSlide;
       const size = isActive ? activeSize : inactiveSize;
       const top = cursorY;
@@ -1142,7 +1004,7 @@ export default function App() {
       return { ...t, isActive, size, top, left, centerY: top + size / 2 };
     });
 
-    const activeItem = items.find((i) => i.isActive) || items[2];
+    const activeItem = items.find((i) => i.isActive) || items[items.length - 1];
     const innerRadius = activeSize / 2 + vw * 0.05;
     const outerRadius = activeSize / 2 + vw * 0.108;
     const connectorLen = Math.max(40, vw * 0.047);
@@ -1154,7 +1016,7 @@ export default function App() {
     return {
       items,
       centerX,
-      activeCenterY: activeItem.centerY,
+      activeCenterY: activeItem ? activeItem.centerY : startY,
       innerRadius,
       outerRadius,
       connectorLen,
@@ -1162,14 +1024,24 @@ export default function App() {
       captionRight: Math.max(16, vw - captionRightEdge),
       captionBarH,
     };
-  }, [viewport, activeSlide]);
+  }, [viewport, activeSlide, railThumbs]);
 
-  const currentCaption = SLIDES[captionSlide] || SLIDES[0];
+  const currentCaption = heroSlides[captionSlide] || heroSlides[0];
 
   const detailCheckInText = formatDetailDate(checkIn, 'Dec 22, 2026');
   const detailCheckOutText = formatDetailDate(checkOut, 'Dec 27, 2026');
+  const stayNights = useMemo(() => {
+    if (!checkIn || !checkOut) return 1;
+    const diff = Math.round(
+      (new Date(checkOut.getFullYear(), checkOut.getMonth(), checkOut.getDate()).getTime() -
+        new Date(checkIn.getFullYear(), checkIn.getMonth(), checkIn.getDate()).getTime()) /
+        86400000
+    );
+    return Math.max(1, diff);
+  }, [checkIn, checkOut]);
 
-  const isBooked = detailProperty ? Boolean(bookedIds[detailProperty.id]) : false;
+  const bookingRef = detailProperty ? bookedIds[detailProperty.id] || '' : '';
+  const isBooked = Boolean(bookingRef);
   const isDetailLiked = detailProperty ? Boolean(likedIds[detailProperty.id]) : false;
 
   const isFieldRaised = (field: 'dest' | 'checkin' | 'checkout' | 'guests') => {
@@ -1222,12 +1094,12 @@ export default function App() {
           <button
             type="button"
             onClick={handleGoHome}
-            aria-label="Del's Hotel Home"
+            aria-label={`${settings.brandName} Home`}
             className="flex items-center gap-2.5 whitespace-nowrap shrink-0 transition-opacity hover:opacity-85"
           >
             <img
-              src={DELS_LOGO}
-              alt="Del's Hotel Grill & Restaurant logo"
+              src={settings.logoUrl}
+              alt={`${settings.brandName} ${settings.tagline} logo`}
               className="h-[46px] w-auto object-contain drop-shadow-[0_2px_6px_rgba(30,18,12,0.35)]"
             />
           </button>
@@ -1290,6 +1162,18 @@ export default function App() {
             className="nav-link-wipe whitespace-nowrap shrink-0"
           >
             Suites
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              if (detailMounted) closeDetailPage();
+              window.setTimeout(() => {
+                document.getElementById('featured')?.scrollIntoView({ behavior: 'smooth' });
+              }, detailMounted ? 540 : 0);
+            }}
+            className="nav-link-wipe whitespace-nowrap shrink-0"
+          >
+            Showcase
           </button>
           <button
             type="button"
@@ -1360,19 +1244,20 @@ export default function App() {
                 setVisitorsMenuOpen(false);
                 setUserMenuOpen(false);
               }}
-              className="flex h-8 w-8 items-center justify-center rounded-full transition-opacity hover:opacity-75"
+              className="flex h-8 items-center gap-1.5 rounded-full px-1.5 text-[12px] font-semibold transition-opacity hover:opacity-75"
             >
-              <Globe size={18} strokeWidth={1.6} />
+              <Globe size={17} strokeWidth={1.6} />
+              <span className="hidden sm:inline">{CURRENCY_META[currency].symbol}</span>
             </button>
 
             {globeMenuOpen && (
               <div className="popover-drop absolute top-full right-0 mt-3 w-44 rounded-xl bg-white p-1.5 text-[#1d1a1c] shadow-[0_18px_40px_rgba(60,30,30,0.18)]">
-                {['USD ($)', 'THB (฿)', 'EUR (€)'].map((cur) => (
+                {(['PHP', 'USD', 'EUR'] as CurrencyCode[]).map((cur) => (
                   <button
                     key={cur}
                     type="button"
                     onClick={() => {
-                      setCurrency(cur);
+                      updateSettings({currency: cur});
                       setGlobeMenuOpen(false);
                     }}
                     className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[13px] transition-colors ${
@@ -1381,7 +1266,7 @@ export default function App() {
                         : 'hover:bg-[#fdf0e7]'
                     }`}
                   >
-                    <span>English · {cur}</span>
+                    <span>{CURRENCY_META[cur].label}</span>
                     {currency === cur && <Check size={13} />}
                   </button>
                 ))}
@@ -1459,8 +1344,9 @@ export default function App() {
 
       {/* ───────── MAIN HERO ───────── */}
       <main>
+        {vis.hero && (
         <section
-          aria-label="Del's Hotel showcase"
+          aria-label={`${settings.brandName} showcase`}
           className="relative z-[15] h-screen min-h-[680px] w-full bg-transparent"
         >
           {/* Inner clip layer with soft bottom mask so the hero dissolves directly into the live abstract gradient */}
@@ -1478,7 +1364,7 @@ export default function App() {
             ref={heroStackRef}
             className="absolute inset-0 will-change-transform"
           >
-            {SLIDES.map((slide, idx) => (
+            {heroSlides.map((slide, idx) => (
               <div
                 key={slide.id}
                 ref={(el) => {
@@ -1723,7 +1609,7 @@ export default function App() {
                     textShadow: '0 2px 14px rgba(45,25,28,0.38)',
                   }}
                 >
-                  {currentCaption.captionDesc}
+                  {currentCaption?.captionLocation}
                 </p>
               </div>
               {/* Vertical white bar */}
@@ -1744,7 +1630,7 @@ export default function App() {
               <button
                 key={item.slideId}
                 type="button"
-                aria-label={`View slide: ${SLIDES[item.slideId].captionTitle}`}
+                aria-label={`View slide: ${heroSlides[item.slideId]?.captionTitle || item.alt}`}
                 onClick={() => handleThumbClick(item.slideId)}
                 className="rail-thumb-btn pointer-events-auto absolute rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 style={{
@@ -2126,14 +2012,16 @@ export default function App() {
             )}
           </div>
         </section>
+        )}
 
         {/* ───────── "RECOMENDED PLACES TO STAY" SECTION ───────── */}
+        {vis.stays && (
         <section
           id="stays"
           ref={staysRef}
           className="stays-section-pull relative z-[10] pb-24"
           style={{
-            marginTop: '-17vh',
+            marginTop: vis.hero ? '-17vh' : '96px',
             paddingLeft: 'clamp(20px, 9.5vw, 170px)',
             paddingRight: 'clamp(20px, 9.5vw, 170px)',
           }}
@@ -2143,7 +2031,7 @@ export default function App() {
               className="font-gilda font-normal text-[#1d1a1c]"
               style={{ fontSize: 'clamp(26px, 2.45vw, 36px)', textWrap: 'balance' }}
             >
-              Recomended Places to Stay
+              {settings.staysHeading}
             </h2>
             <button
               type="button"
@@ -2165,6 +2053,7 @@ export default function App() {
               <StayCard
                 key={prop.id}
                 property={prop}
+                currency={currency}
                 isLiked={Boolean(likedIds[prop.id])}
                 onToggleLike={toggleLike}
                 onOpen={openDetail}
@@ -2174,6 +2063,7 @@ export default function App() {
             ))}
           </div>
         </section>
+        )}
 
         <HotelSections
           onScrollToSuites={scrollToStays}
@@ -2191,6 +2081,7 @@ export default function App() {
           className="immersive-detail-bg fixed inset-0 z-[100] overflow-y-auto transition-opacity duration-[550ms]"
           style={{
             opacity: detailShown ? 1 : 0,
+            background: GRADIENT_THEMES[settings.gradientTheme].detailBg,
           }}
         >
           {/* Ambient glow highlight inside detail overlay */}
@@ -2318,7 +2209,7 @@ export default function App() {
                       />
                       {idx === 2 && (
                         <div className="absolute inset-0 flex items-center justify-center bg-[#1d1a1c]/52 text-[17px] font-semibold tracking-tight text-white backdrop-blur-[2px]">
-                          All 6
+                          All {activeRooms.length}
                         </div>
                       )}
                     </button>
@@ -2355,11 +2246,7 @@ export default function App() {
                     About {detailProperty.name}
                   </h2>
                   <p className="mt-2 text-[14.5px] leading-[1.68] text-[#5c5156]">
-                    Located at Del&apos;s Hotel along the National Highway in Barangay
-                    Karaos, San Francisco, Agusan del Sur, Philippines, this suite pairs
-                    warm teak craftsmanship with effortless modern comfort. Enjoy restful
-                    evenings, complimentary breakfast, and wood-fired dining just steps
-                    away at Del&apos;s Hotel Grill &amp; Restaurant.
+                    {detailProperty.description}
                   </p>
                 </div>
 
@@ -2370,11 +2257,19 @@ export default function App() {
                   }`}
                   style={{ transitionDelay: '460ms' }}
                 >
-                  <div className="text-[26px] font-semibold tracking-tight text-[#1d1a1c] tabular-nums">
-                    {formatPrice(detailProperty.price)}
-                    <span className="ml-1 text-[14px] font-normal text-[#8a7f83]">
-                      /night
-                    </span>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <div className="text-[26px] font-semibold tracking-tight text-[#1d1a1c] tabular-nums">
+                      {formatMoney(detailProperty.price, currency)}
+                      <span className="ml-1 text-[14px] font-normal text-[#8a7f83]">
+                        /night
+                      </span>
+                    </div>
+                    <div className="text-[12.5px] font-medium text-[#5c5156] tabular-nums">
+                      Total ({stayNights} night{stayNights === 1 ? '' : 's'}):{' '}
+                      <span className="font-semibold text-[#1d1a1c]">
+                        {formatMoney(detailProperty.price * stayNights, currency)}
+                      </span>
+                    </div>
                   </div>
 
                   {/* Pale grey date box */}
@@ -2423,20 +2318,64 @@ export default function App() {
                     </div>
                   </div>
 
+                  {!isBooked && (
+                    <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                      <input
+                        type="text"
+                        value={guestNameInput}
+                        onChange={(e) => setGuestNameInput(e.target.value)}
+                        placeholder="Your name (optional)"
+                        className="rounded-xl border border-[#1d1a1c]/15 bg-white/80 px-3.5 py-2 text-[13px] outline-none focus:border-[#1d1a1c]"
+                      />
+                      <input
+                        type="tel"
+                        value={guestPhoneInput}
+                        onChange={(e) => setGuestPhoneInput(e.target.value)}
+                        placeholder="Mobile # (optional)"
+                        className="rounded-xl border border-[#1d1a1c]/15 bg-white/80 px-3.5 py-2 text-[13px] outline-none focus:border-[#1d1a1c]"
+                      />
+                      <input
+                        type="email"
+                        value={guestEmailInput}
+                        onChange={(e) => setGuestEmailInput(e.target.value)}
+                        placeholder="Email for confirmation (optional)"
+                        className="rounded-xl border border-[#1d1a1c]/15 bg-white/80 px-3.5 py-2 text-[13px] outline-none focus:border-[#1d1a1c] sm:col-span-2"
+                      />
+                    </div>
+                  )}
+
                   <button
                     type="button"
-                    onClick={() =>
+                    disabled={isBooked}
+                    onClick={() => {
+                      const rec = addBooking({
+                        type: 'room',
+                        guestName: guestNameInput.trim() || 'Website Guest',
+                        email: guestEmailInput.trim() || 'guest@delshotel.ph',
+                        phone: guestPhoneInput.trim() || '—',
+                        itemName: detailProperty.name,
+                        checkIn: checkIn
+                          ? checkIn.toISOString().slice(0, 10)
+                          : '2026-12-22',
+                        checkOut: checkOut
+                          ? checkOut.toISOString().slice(0, 10)
+                          : '2026-12-27',
+                        guests: detailGuests,
+                        totalAmount: detailProperty.price * stayNights,
+                        status: 'Pending',
+                        notes: 'Booked via Del’s Hotel website',
+                      });
                       setBookedIds((prev) => ({
                         ...prev,
-                        [detailProperty.id]: true,
-                      }))
-                    }
+                        [detailProperty.id]: rec.id,
+                      }));
+                    }}
                     className="mt-5 flex w-full items-center justify-center rounded-full py-3.5 text-[15px] font-semibold text-white transition-all duration-300 hover:brightness-105"
                     style={{
                       backgroundColor: isBooked ? '#1d9a5c' : '#f39419',
                     }}
                   >
-                    {isBooked ? 'Booked ✓' : 'Book Now'}
+                    {isBooked ? `Booked ✓ · ${bookingRef}` : `Book Now · ${formatMoney(detailProperty.price * stayNights, currency)}`}
                   </button>
                 </div>
 
@@ -2565,6 +2504,7 @@ export default function App() {
                   <StayCard
                     key={prop.id}
                     property={prop}
+                    currency={currency}
                     isLiked={Boolean(likedIds[prop.id])}
                     onToggleLike={toggleLike}
                     onOpen={openDetail}
@@ -2616,7 +2556,7 @@ export default function App() {
               </button>
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {PROPERTIES.map((room) => (
+              {activeRooms.map((room) => (
                 <div
                   key={room.id}
                   className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-white/50"
@@ -2678,6 +2618,13 @@ export default function App() {
                 onSubmit={(e) => {
                   e.preventDefault();
                   if (!contactEmail.includes('@')) return;
+                  addInquiry({
+                    name: 'Quick Contact Guest',
+                    email: contactEmail.trim(),
+                    phone: '',
+                    topic: 'General Concierge',
+                    message: contactMsg.trim(),
+                  });
                   setContactSent(true);
                   setContactEmail('');
                   setContactMsg('');
@@ -2713,7 +2660,10 @@ export default function App() {
       )}
 
       {/* Floating Front Desk Live Chat Support */}
-      <LiveChatWidget />
+      {vis.liveChat && <LiveChatWidget />}
+
+      {/* Admin Login Modal & Full CMS Console */}
+      <AdminConsole />
     </div>
   );
 }

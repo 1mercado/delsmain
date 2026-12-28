@@ -60,7 +60,7 @@ function buildReply(input: string): {
 
   if (q.includes('rate') || q.includes('price') || q.includes('room') || q.includes('suite') || q.includes('book') || q.includes('stay')) {
     return {
-      text: "Our Deluxe Rooms and Loft Suites range from $85 to $130 per night depending on suite category and dates. You can click any room card above to view photos, amenities, and confirm a booking—or call us for live corporate and group discounts.",
+      text: "Our Deluxe Rooms and Loft Suites range from ₱2,500 to ₱4,200 per night depending on room category and dates. You can click any room card above to view photos, amenities, and confirm a booking—or call us for live corporate and group discounts.",
       links: [{label: 'Call for Room Availability', href: 'tel:09488673546'}],
     };
   }
@@ -71,9 +71,9 @@ function buildReply(input: string): {
     };
   }
 
-  if (q.includes('event') || q.includes('seminar') || q.includes('conference') || q.includes('wedding') || q.includes('hall') || q.includes('meeting') || q.includes('group') || q.includes('government')) {
+  if (q.includes('event') || q.includes('seminar') || q.includes('conference') || q.includes('wedding') || q.includes('hall') || q.includes('meeting') || q.includes('group') || q.includes('government') || q.includes('pool')) {
     return {
-      text: "We proudly host seminars, government trainings, corporate meetings, and private celebrations—with full catering from Del's Grill & Restaurant, AV setup, and group room blocks. Call our desk for a customized quotation.",
+      text: "We proudly host seminars, provincial forums, government trainings, banquets, and private Pool Pavilion parties (starting at ₱8,000)—with full catering from Del's Grill & Restaurant and AV setup. Call our desk for a customized quotation.",
       links: [
         {label: 'Call Events Desk (0948 867 3546)', href: 'tel:09488673546'},
         {label: 'Alternate Line (0998 989 7155)', href: 'tel:09989897155'},
