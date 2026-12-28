@@ -12,6 +12,8 @@ import {
   X,
 } from 'lucide-react';
 import {HotelMap} from './HotelMap';
+import {HotelExtras} from './HotelExtras';
+import {ImmersiveReveal} from './AmbientBackdrop';
 
 const LOGO_URL = '/assets/aistudio/dels-logo-gold_70a255c6.png';
 
@@ -66,41 +68,41 @@ const INITIAL_REVIEWS: ReviewItem[] = [
   {
     id: 1,
     name: 'Hannah Lindqvist',
-    stay: 'Riverside Teak Villa',
+    stay: 'Room 219 — Sapphire Loft Suite',
     date: 'November 2026',
     rating: 5,
     quote:
-      "Every sunset from our terrace felt unreal. The staff remembered our morning coffee order on day two, and dinner at Del's Grill & Restaurant was the highlight of our entire trip.",
+      "Room 219 blew us away—the blue marble wall, warm wood ceiling, and loft layout gave our family so much space. Dinner at Del's Grill & Restaurant was the highlight of our stay.",
     avatar: AVATARS[0],
   },
   {
     id: 2,
     name: 'Marcus Delaney',
-    stay: 'Grand River Residence',
+    stay: 'Room 231 — Gold Loft Suite',
     date: 'October 2026',
     rating: 5,
     quote:
-      "Immaculate rooms, whisper-quiet beds, and genuinely warm hospitality. Boarding the shuttle boat straight from the private pier saved us hours in traffic.",
+      "Immaculate loft suite, tiered gold chandelier, and whisper-quiet beds. Easy access along the National Highway with genuinely warm front desk hospitality.",
     avatar: AVATARS[1],
   },
   {
     id: 3,
     name: 'Nadia Chen',
-    stay: 'Baan Suan Teak House',
+    stay: 'Deluxe Rose Queen',
     date: 'September 2026',
     rating: 5,
     quote:
-      "We came for a quiet anniversary weekend and stayed an extra two nights. The wood-fired river prawns and lantern-lit courtyard made Del's feel like our own hidden sanctuary.",
+      "We came for a quiet anniversary weekend and stayed an extra two nights. The plush rose suite and lantern-lit dinner table made Del's feel like our own hidden sanctuary.",
     avatar: AVATARS[2],
   },
   {
     id: 4,
     name: 'Thomas Alverez',
-    stay: 'Skyline Pool Cabana',
+    stay: 'Premier Turquoise Deluxe',
     date: 'August 2026',
     rating: 5,
     quote:
-      "Seamless check-in, spotless suite, and an incredible breakfast spread included each morning. I have already recommended Del's Hotel to three colleagues.",
+      "Seamless check-in, spotless modern room, and an incredible breakfast spread included each morning. I have already recommended Del's Hotel to three colleagues.",
     avatar: AVATARS[1],
   },
 ];
@@ -154,7 +156,7 @@ export function HotelSections({
   const [reviews, setReviews] = useState<ReviewItem[]>(INITIAL_REVIEWS);
   const [reviewFormOpen, setReviewFormOpen] = useState(false);
   const [newReviewer, setNewReviewer] = useState('');
-  const [newStay, setNewStay] = useState('Riverside Teak Villa');
+  const [newStay, setNewStay] = useState('Room 219 — Sapphire Loft Suite');
   const [newRating, setNewRating] = useState(5);
   const [newQuote, setNewQuote] = useState('');
   const [reviewSubmitted, setReviewSubmitted] = useState(false);
@@ -211,6 +213,13 @@ export function HotelSections({
     setTableBooked(true);
   };
 
+  const handleRequestQuote = (topic: string) => {
+    setContactSent(false);
+    setContactTopic('Private Events & Weddings');
+    setContactMessage(`Hi Del's Hotel, I would like a quote for the ${topic}.`);
+    document.getElementById('contact')?.scrollIntoView({behavior: 'smooth'});
+  };
+
   const sidePad = {
     paddingLeft: 'clamp(20px, 9.5vw, 170px)',
     paddingRight: 'clamp(20px, 9.5vw, 170px)',
@@ -221,9 +230,10 @@ export function HotelSections({
       {/* ───────── ABOUT & DEL'S GRILL & RESTAURANT ───────── */}
       <section
         id="dining"
-        className="relative z-[10] border-t border-[#1d1a1c]/8 py-24"
+        className="relative z-[10] border-t border-white/35 py-24"
         style={sidePad}
       >
+        <ImmersiveReveal>
         <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-[1.08fr_1fr] lg:gap-16">
           {/* Left editorial showcase */}
           <div className="flex flex-col justify-between">
@@ -342,7 +352,7 @@ export function HotelSections({
                 className="h-[190px] w-full object-cover transition-transform duration-700 hover:scale-105 sm:h-[220px]"
               />
             </div>
-            <div className="overflow-hidden rounded-[14px] shadow-[0_12px_30px_rgba(110,60,50,0.14)]">
+            <div className="overflow-hidden rounded-[18px] border border-white/50 shadow-[0_14px_34px_rgba(88,42,58,0.16)]">
               <img
                 src={DINING_PHOTOS.terrace}
                 alt="Evening balcony view at Del's Hotel"
@@ -352,15 +362,18 @@ export function HotelSections({
             </div>
           </div>
         </div>
+        </ImmersiveReveal>
       </section>
+
+      <HotelExtras onRequestQuote={handleRequestQuote} />
 
       {/* ───────── POSITIVE GUEST REVIEWS ───────── */}
       <section
         id="reviews"
-        className="relative z-[10] border-t border-[#1d1a1c]/8 py-24"
+        className="relative z-[10] border-t border-white/35 py-24"
         style={sidePad}
       >
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+        <ImmersiveReveal className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div>
             <h2
               className="font-gilda font-normal text-[#1d1a1c]"
@@ -390,7 +403,7 @@ export function HotelSections({
           >
             {reviewFormOpen ? 'Cancel' : 'Write a Review'}
           </button>
-        </div>
+        </ImmersiveReveal>
 
         {reviewSubmitted && (
           <div className="mb-8 flex items-center gap-2 rounded-xl bg-[#e7f6ee] px-4 py-3 text-[13.5px] font-medium text-[#186940]">
@@ -402,7 +415,7 @@ export function HotelSections({
         {reviewFormOpen && (
           <form
             onSubmit={handleReviewSubmit}
-            className="popover-drop mb-10 rounded-[18px] bg-white p-6 shadow-[0_14px_38px_rgba(110,60,50,0.1)]"
+            className="popover-drop glass-panel-strong mb-10 rounded-[22px] p-6"
           >
             <h3 className="font-gilda text-[22px] text-[#1d1a1c]">
               Share Your Stay at Del&apos;s
@@ -414,21 +427,19 @@ export function HotelSections({
                 value={newReviewer}
                 onChange={(e) => setNewReviewer(e.target.value)}
                 placeholder="Your full name"
-                className="rounded-xl border border-[#1d1a1c]/15 px-4 py-2.5 text-[14px] outline-none focus:border-[#1d1a1c]"
+                className="glass-input rounded-xl px-4 py-2.5 text-[14px] outline-none"
               />
               <select
                 value={newStay}
                 onChange={(e) => setNewStay(e.target.value)}
-                className="rounded-xl border border-[#1d1a1c]/15 bg-white px-4 py-2.5 text-[14px] outline-none focus:border-[#1d1a1c]"
+                className="glass-input rounded-xl px-4 py-2.5 text-[14px] outline-none"
               >
-                <option>Riverside Teak Villa</option>
-                <option>Baan Suan Teak House</option>
-                <option>Sathorn Sky Condo</option>
-                <option>Velvet Night Suite</option>
-                <option>Lantern Deck House</option>
-                <option>Skyline Pool Cabana</option>
-                <option>Grand River Residence</option>
-                <option>Palm Court Resort</option>
+                <option>Room 219 — Sapphire Loft Suite</option>
+                <option>Room 231 — Gold Loft Suite</option>
+                <option>Deluxe Amber Queen</option>
+                <option>Premier Taupe Deluxe</option>
+                <option>Deluxe Rose Queen</option>
+                <option>Premier Turquoise Deluxe</option>
               </select>
               <div className="flex items-center justify-between rounded-xl border border-[#1d1a1c]/15 px-4 py-2">
                 <span className="text-[13px] text-[#5c5156]">Rating</span>
@@ -470,10 +481,10 @@ export function HotelSections({
         )}
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {reviews.map((rev) => (
+          {reviews.map((rev, idx) => (
+            <ImmersiveReveal key={rev.id} delayMs={(idx % 2) * 80}>
             <article
-              key={rev.id}
-              className="flex flex-col justify-between rounded-[18px] bg-white/90 p-7 shadow-[0_12px_32px_rgba(110,60,50,0.08)]"
+              className="glass-card flex h-full flex-col justify-between rounded-[22px] p-7 hover:-translate-y-1"
             >
               <div>
                 <div className="flex items-center gap-0.5" aria-label={`${rev.rating} stars`}>
@@ -508,6 +519,7 @@ export function HotelSections({
                 </div>
               </div>
             </article>
+            </ImmersiveReveal>
           ))}
         </div>
       </section>
@@ -515,9 +527,10 @@ export function HotelSections({
       {/* ───────── FREQUENTLY ASKED QUESTIONS ───────── */}
       <section
         id="faqs"
-        className="relative z-[10] border-t border-[#1d1a1c]/8 py-24"
+        className="relative z-[10] border-t border-white/35 py-24"
         style={sidePad}
       >
+        <ImmersiveReveal>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
             <h2
@@ -532,7 +545,7 @@ export function HotelSections({
             </p>
           </div>
 
-          <div className="divide-y divide-[#1d1a1c]/12 border-y border-[#1d1a1c]/12">
+          <div className="glass-panel divide-y divide-[#1d1a1c]/10 rounded-[24px] px-6 sm:px-8">
             {FAQS.map((item, idx) => {
               const isOpen = openFaqIdx === idx;
               return (
@@ -564,14 +577,16 @@ export function HotelSections({
             })}
           </div>
         </div>
+        </ImmersiveReveal>
       </section>
 
       {/* ───────── GOOGLE MAP & CONTACT FORM ───────── */}
       <section
         id="contact"
-        className="relative z-[10] border-t border-[#1d1a1c]/8 py-24"
+        className="relative z-[10] border-t border-white/35 py-24"
         style={sidePad}
       >
+        <ImmersiveReveal>
         <div className="mb-10">
           <h2
             className="font-gilda font-normal text-[#1d1a1c]"
@@ -623,7 +638,7 @@ export function HotelSections({
           </div>
 
           {/* Right: Full Contact Form */}
-          <div className="rounded-[22px] bg-white p-7 shadow-[0_18px_50px_rgba(110,60,50,0.12)] sm:p-8">
+          <div className="glass-panel-strong rounded-[26px] p-7 sm:p-8">
             <h3 className="font-gilda text-[26px] text-[#1d1a1c]">
               Send a Message
             </h3>
@@ -712,11 +727,12 @@ export function HotelSections({
             )}
           </div>
         </div>
+        </ImmersiveReveal>
       </section>
 
       {/* ───────── FULL HOTEL FOOTER ───────── */}
       <footer
-        className="border-t border-[#1d1a1c]/10 bg-[#f7d9c6]/45 pt-16 pb-10 text-[#5c5156]"
+        className="relative z-[10] border-t border-white/45 bg-white/28 pt-16 pb-10 text-[#4b4046] backdrop-blur-xl"
         style={sidePad}
       >
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -749,6 +765,21 @@ export function HotelSections({
               <li>
                 <a href="#dining" className="hover:text-[#1d1a1c]">
                   Grill &amp; Restaurant
+                </a>
+              </li>
+              <li>
+                <a href="#amenities" className="hover:text-[#1d1a1c]">
+                  Facilities &amp; Services
+                </a>
+              </li>
+              <li>
+                <a href="#events" className="hover:text-[#1d1a1c]">
+                  Events &amp; Seminars
+                </a>
+              </li>
+              <li>
+                <a href="#clienteles" className="hover:text-[#1d1a1c]">
+                  Clientele &amp; Partners
                 </a>
               </li>
               <li>
@@ -835,7 +866,7 @@ export function HotelSections({
           onClick={() => setTableModalOpen(false)}
         >
           <div
-            className="popover-drop relative w-full max-w-md rounded-[22px] bg-white p-7 shadow-[0_28px_70px_rgba(40,20,20,0.28)]"
+            className="popover-drop glass-panel-strong relative w-full max-w-md rounded-[24px] p-7"
             onClick={(e) => e.stopPropagation()}
           >
             <button

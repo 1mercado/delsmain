@@ -130,12 +130,12 @@ export function HotelMap() {
 
   if (!apiKey) {
     return (
-      <div className="flex h-[440px] w-full flex-col items-center justify-center rounded-[18px] border border-[#1d1a1c]/10 bg-[#fbe7da] px-6 text-center">
+      <div className="glass-panel flex h-[440px] w-full flex-col items-center justify-center rounded-[22px] px-6 text-center">
         <MapPin size={28} strokeWidth={1.6} className="text-[#b87b16]" />
         <h3 className="font-gilda mt-3 text-[22px] text-[#1d1a1c]">
           Del&apos;s Hotel — Grill &amp; Restaurant
         </h3>
-        <p className="mt-1.5 max-w-sm text-[13.5px] text-[#5c5156]">
+        <p className="mt-1.5 max-w-sm text-[13.5px] text-[#4b4046]">
           {HOTEL_ADDRESS}
         </p>
         <p className="mt-1 text-[13px] font-medium text-[#1d1a1c] tabular-nums">
@@ -146,7 +146,7 @@ export function HotelMap() {
   }
 
   return (
-    <div className="h-[440px] w-full overflow-hidden rounded-[18px] shadow-[0_18px_50px_rgba(110,60,50,0.14)]">
+    <div className="h-[440px] w-full overflow-hidden rounded-[22px] border border-white/60 shadow-[0_22px_58px_rgba(88,42,58,0.16)]">
       <APIProvider
         apiKey={apiKey}
         libraries={['marker', 'places']}

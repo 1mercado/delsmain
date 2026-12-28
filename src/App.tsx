@@ -27,6 +27,8 @@ import {
   Check,
 } from 'lucide-react';
 import {HotelSections} from './components/HotelSections';
+import {LiveChatWidget} from './components/LiveChatWidget';
+import {AmbientBackdrop} from './components/AmbientBackdrop';
 
 const DELS_LOGO = '/assets/aistudio/dels-logo-gold_70a255c6.png';
 
@@ -128,114 +130,84 @@ interface PropertyData {
 const PROPERTIES: PropertyData[] = [
   {
     id: 1,
-    name: 'Riverside Teak Villa',
-    area: "Khlong San, Del's",
-    district: 'Khlong San',
-    price: 1300,
-    rating: '4,8',
-    reviews: 128,
-    category: 'Villas',
-    photo:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005347_d7535a9a-29c3-4714-9c2a-4b8934ed1df2.png&w=700&q=85',
+    name: 'Room 219 — Sapphire Loft Suite',
+    area: "Loft Suites, Del's Hotel",
+    district: 'Loft Suites',
+    price: 120,
+    rating: '4,9',
+    reviews: 142,
+    category: 'Loft Suites',
+    photo: '/assets/aistudio/premium-room-loft-blue_65d0019d.jpg',
   },
   {
     id: 2,
-    name: 'Baan Suan Teak House',
-    area: "Thonburi, Del's",
-    district: 'Thonburi',
-    price: 1200,
-    rating: '4,8',
-    reviews: 128,
-    category: 'Villas',
-    photo:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005405_6867b7fa-e6ec-4c5c-a810-aea29a94cce4.png&w=700&q=85',
+    name: 'Room 231 — Gold Loft Suite',
+    area: "Loft Suites, Del's Hotel",
+    district: 'Loft Suites',
+    price: 130,
+    rating: '4,9',
+    reviews: 136,
+    category: 'Loft Suites',
+    photo: '/assets/aistudio/premium-room-suite-gold_08dc1262.jpg',
   },
   {
     id: 3,
-    name: 'Sathorn Sky Condo',
-    area: "Sathorn, Del's",
-    district: 'Sathorn',
-    price: 170,
+    name: 'Deluxe Amber Queen',
+    area: "Deluxe Wing, Del's Hotel",
+    district: 'Deluxe Wing',
+    price: 85,
     rating: '4,8',
     reviews: 128,
-    category: 'Villas',
-    photo:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005408_78f07613-5823-4ef1-94a9-cbf8977e5c38.png&w=700&q=85',
+    category: 'Deluxe Rooms',
+    photo: '/assets/aistudio/premium-room-deluxe-emerald_5d092cc9.jpg',
   },
   {
     id: 4,
-    name: 'Velvet Night Suite',
-    area: "Silom, Del's",
-    district: 'Silom',
-    price: 120,
+    name: 'Premier Taupe Deluxe',
+    area: "Deluxe Wing, Del's Hotel",
+    district: 'Deluxe Wing',
+    price: 90,
     rating: '4,8',
-    reviews: 128,
-    category: 'Villas',
-    photo:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005408_816e6775-3733-4270-8e1f-bbf270fe3fff.png&w=700&q=85',
+    reviews: 119,
+    category: 'Deluxe Rooms',
+    photo: '/assets/aistudio/premium-room-deluxe-tan_51d7d42c.jpg',
   },
   {
     id: 5,
-    name: 'Lantern Deck House',
-    area: "Bang Rak, Del's",
-    district: 'Bang Rak',
-    price: 70,
-    rating: '4,8',
-    reviews: 128,
-    category: 'Villas',
-    photo:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005408_bf9bfa74-cb9c-4055-a632-b725670fdc9d.png&w=700&q=85',
+    name: 'Deluxe Rose Queen',
+    area: "Premier Floor, Del's Hotel",
+    district: 'Premier Floor',
+    price: 88,
+    rating: '4,9',
+    reviews: 124,
+    category: 'Deluxe Rooms',
+    photo: '/assets/aistudio/premium-room-pink_20a0dff9.jpg',
   },
   {
     id: 6,
-    name: 'Skyline Pool Cabana',
-    area: "Sukhumvit, Del's",
-    district: 'Sukhumvit',
-    price: 105,
-    rating: '4,8',
-    reviews: 128,
-    category: 'Villas',
-    photo:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005413_84e12590-d5b2-4676-9600-c31c6cd0b0f4.png&w=700&q=85',
-  },
-  {
-    id: 7,
-    name: 'Grand River Residence',
-    area: "Charoen Krung, Del's",
-    district: 'Charoen Krung',
-    price: 1300,
-    rating: '4,8',
-    reviews: 128,
-    category: 'Villas',
-    photo:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005414_da006178-018e-4ed8-b340-f6a70f18f1bc.png&w=700&q=85',
-  },
-  {
-    id: 8,
-    name: 'Palm Court Resort',
-    area: "Bang Na, Del's",
-    district: 'Bang Na',
-    price: 1200,
-    rating: '4,8',
-    reviews: 128,
-    category: 'Villas',
-    photo:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005417_3c7632ad-341c-4e40-b370-db3c3aaf479e.png&w=700&q=85',
+    name: 'Premier Turquoise Deluxe',
+    area: "Premier Floor, Del's Hotel",
+    district: 'Premier Floor',
+    price: 95,
+    rating: '4,9',
+    reviews: 131,
+    category: 'Deluxe Rooms',
+    photo: '/assets/aistudio/premium-room-turquoise_428cb31d.jpg',
   },
 ];
 
 const INTERIOR_THUMBS = [
   {
-    src: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005420_531ca3bc-da2a-48a8-9506-30b46f6725a5.png&w=500&q=85',
-    alt: 'Warm teak interior lounge',
+    src: '/assets/aistudio/premium-room-deluxe-emerald_5d092cc9.jpg',
+    alt: 'Deluxe Amber Queen bedroom with crystal chandelier and marble wall',
   },
   {
-    src: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005422_3d48e291-6d44-46fa-a18e-ab2f7c791839.png&w=500&q=85',
-    alt: 'Sunset bedroom suite opening to balcony',
+    src: '/assets/aistudio/premium-room-deluxe-tan_51d7d42c.jpg',
+    alt: 'Premier Taupe Deluxe bedroom with modern ring LED chandelier',
   },
   {
-    src: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005426_0b8053b2-b0af-4629-85b1-5800d8f100d0.png&w=500&q=85',
-    alt: 'River terrace dining lantern view',
+    src: '/assets/aistudio/premium-room-turquoise_428cb31d.jpg',
+    alt: 'Premier Turquoise Deluxe bedroom with blue-gold marble accent wall',
   },
 ];
 
@@ -444,13 +416,13 @@ function StayCard({
           handleClick();
         }
       }}
-      className="stay-card group relative overflow-hidden rounded-[12px] select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1a1c]"
+      className="stay-card group relative overflow-hidden rounded-[18px] border border-white/45 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1a1c]"
       style={{
-        aspectRatio: '203 / 268',
-        boxShadow: '0 12px 30px rgba(110,60,50,.16)',
+        aspectRatio: '4 / 5',
+        boxShadow: '0 16px 40px rgba(88,42,58,.18)',
         opacity: shown ? 1 : 0,
         transform: shown ? undefined : 'translateY(40px)',
-        transitionDelay: shown && !immediate ? `${(colIndex % 4) * 90}ms` : '0ms',
+        transitionDelay: shown && !immediate ? `${(colIndex % 3) * 90}ms` : '0ms',
         background: 'linear-gradient(155deg, #d7b2a1 0%, #8f6b6c 100%)',
       }}
     >
@@ -459,7 +431,7 @@ function StayCard({
         alt={`${property.name} in ${property.area}`}
         referrerPolicy="no-referrer"
         loading="lazy"
-        className="stay-card-img absolute inset-0 h-full w-full object-cover"
+        className="stay-card-img absolute inset-0 h-full w-full object-cover object-center"
       />
 
       {/* Bottom darkening gradient scrim */}
@@ -1135,8 +1107,17 @@ export default function App() {
   }, [showAllStays, selectedDistrict]);
 
   const similarProperties = useMemo(() => {
-    if (!detailProperty) return PROPERTIES.slice(0, 4);
+    if (!detailProperty) return PROPERTIES.slice(0, 3);
     return PROPERTIES.filter((p) => p.id !== detailProperty.id).slice(0, 4);
+  }, [detailProperty]);
+
+  const detailThumbs = useMemo(() => {
+    if (!detailProperty) return INTERIOR_THUMBS;
+    const others = PROPERTIES.filter((p) => p.id !== detailProperty.id);
+    return others.slice(0, 3).map((p) => ({
+      src: p.photo,
+      alt: `${p.name} at Del's Hotel`,
+    }));
   }, [detailProperty]);
 
   // Rail exact numerical geometry for smooth animated reflow
@@ -1200,10 +1181,11 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen w-full overflow-x-clip">
+      <AmbientBackdrop />
       <CustomCursor />
 
       {gmpQuotaExceeded && (
-        <div className="sticky top-0 z-[200] border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-center text-xs text-amber-900 shadow-sm md:text-sm">
+        <div className="sticky top-0 z-[200] border-b border-amber-200 bg-amber-50/95 px-4 py-2.5 text-center text-xs text-amber-900 shadow-sm backdrop-blur-md md:text-sm">
           <span>
             Google Maps Platform quota reached. If you are the app owner, visit{' '}
             <a
@@ -1225,13 +1207,14 @@ export default function App() {
         style={{
           paddingLeft: 'clamp(20px, 9.5vw, 170px)',
           paddingRight: 'clamp(20px, 9.5vw, 170px)',
-          background: navSolid ? 'rgba(247,217,198,0.86)' : 'transparent',
-          backdropFilter: navSolid ? 'blur(14px)' : 'none',
-          WebkitBackdropFilter: navSolid ? 'blur(14px)' : 'none',
+          background: navSolid ? 'rgba(255,248,244,0.58)' : 'transparent',
+          backdropFilter: navSolid ? 'blur(24px) saturate(160%)' : 'none',
+          WebkitBackdropFilter: navSolid ? 'blur(24px) saturate(160%)' : 'none',
           color: navSolid ? '#1d1a1c' : 'rgba(255,255,255,0.92)',
           borderBottom: navSolid
-            ? '1px solid rgba(29,26,28,0.08)'
+            ? '1px solid rgba(255,255,255,0.55)'
             : '1px solid rgba(255,255,255,0.28)',
+          boxShadow: navSolid ? '0 8px 32px rgba(90,42,58,0.08)' : 'none',
         }}
       >
         {/* Left side */}
@@ -1337,12 +1320,12 @@ export default function App() {
             onClick={() => {
               if (detailMounted) closeDetailPage();
               window.setTimeout(() => {
-                document.getElementById('faqs')?.scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('clienteles')?.scrollIntoView({ behavior: 'smooth' });
               }, detailMounted ? 540 : 0);
             }}
             className="nav-link-wipe whitespace-nowrap shrink-0"
           >
-            FAQs
+            Clientele
           </button>
           <button
             type="button"
@@ -1478,10 +1461,18 @@ export default function App() {
       <main>
         <section
           aria-label="Del's Hotel showcase"
-          className="relative z-[15] h-screen min-h-[680px] w-full bg-[#f7d9c6]"
+          className="relative z-[15] h-screen min-h-[680px] w-full bg-transparent"
         >
-          {/* Inner clip layer so clouds/rings/slides clip at hero bounds while search popovers never clip */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          {/* Inner clip layer with soft bottom mask so the hero dissolves directly into the live abstract gradient */}
+          <div
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+            style={{
+              WebkitMaskImage:
+                'linear-gradient(180deg, #000 0%, #000 60%, rgba(0,0,0,0.48) 84%, transparent 100%)',
+              maskImage:
+                'linear-gradient(180deg, #000 0%, #000 60%, rgba(0,0,0,0.48) 84%, transparent 100%)',
+            }}
+          >
           {/* Slide stack (scroll lags +0.42 * scrollY) */}
           <div
             ref={heroStackRef}
@@ -1637,13 +1628,13 @@ export default function App() {
             />
           </div>
 
-          {/* Bottom peach fade overlay so photo melts into #f7d9c6 with no seam */}
+          {/* Subtle misty glow blending hero edge softly into the live abstract gradient canvas */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-0 bottom-0 left-0 z-[8] h-[46%]"
+            className="pointer-events-none absolute right-0 bottom-0 left-0 z-[8] h-[38%]"
             style={{
               background:
-                'linear-gradient(180deg, rgba(247,217,198,0) 0%, rgba(247,217,198,0.45) 45%, rgba(247,217,198,0.92) 82%, #f7d9c6 100%)',
+                'linear-gradient(180deg, rgba(255,232,226,0) 0%, rgba(248,214,218,0.22) 60%, rgba(245,212,222,0.46) 100%)',
             }}
           />
 
@@ -1802,11 +1793,15 @@ export default function App() {
           {/* ───────── SEARCH BAR ───────── */}
           <div
             ref={searchShellRef}
-            className="search-bar-shell absolute left-1/2 z-[20] flex h-[90px] w-[min(900px,calc(100%-40px))] items-center rounded-[26px] px-3"
+            className="search-bar-shell absolute left-1/2 z-[20] flex h-[90px] w-[min(900px,calc(100%-40px))] items-center rounded-[28px] px-3"
             style={{
               bottom: 'calc(20vh + 2px)',
-              background: 'rgba(255,255,255,0.93)',
-              boxShadow: '0 18px 60px rgba(120,70,60,0.16)',
+              background: 'rgba(255,252,250,0.72)',
+              backdropFilter: 'blur(26px) saturate(160%)',
+              WebkitBackdropFilter: 'blur(26px) saturate(160%)',
+              border: '1px solid rgba(255,255,255,0.74)',
+              boxShadow:
+                '0 22px 64px rgba(88,42,58,0.16), inset 0 1px 0 rgba(255,255,255,0.88)',
               opacity: introSearchReady ? 1 : 0,
               transform: introSearchReady
                 ? 'translate3d(-50%, 0, 0)'
@@ -2163,8 +2158,8 @@ export default function App() {
           </div>
 
           <div
-            className="grid grid-cols-2 lg:grid-cols-4"
-            style={{ gap: 'clamp(14px, 2.2vw, 30px)' }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+            style={{ gap: 'clamp(18px, 2.4vw, 32px)' }}
           >
             {visibleProperties.map((prop, idx) => (
               <StayCard
@@ -2193,15 +2188,19 @@ export default function App() {
           role="dialog"
           aria-modal="true"
           aria-label={detailProperty.name}
-          className="fixed inset-0 z-[100] overflow-y-auto bg-white transition-opacity duration-[550ms]"
+          className="immersive-detail-bg fixed inset-0 z-[100] overflow-y-auto transition-opacity duration-[550ms]"
           style={{
             opacity: detailShown ? 1 : 0,
           }}
         >
-          {/* Top 290px peach band */}
+          {/* Ambient glow highlight inside detail overlay */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 right-0 left-0 h-[290px] bg-[#f7d9c6]"
+            className="pointer-events-none absolute top-0 right-0 left-0 h-[340px]"
+            style={{
+              background:
+                'radial-gradient(ellipse 80% 70% at 50% 0%, rgba(255,255,255,0.42) 0%, transparent 72%)',
+            }}
           />
 
           <div
@@ -2296,7 +2295,7 @@ export default function App() {
                   }`}
                   style={{ transitionDelay: '320ms' }}
                 >
-                  {INTERIOR_THUMBS.map((thumb, idx) => (
+                  {detailThumbs.map((thumb, idx) => (
                     <button
                       key={thumb.src}
                       type="button"
@@ -2309,7 +2308,7 @@ export default function App() {
                           );
                         }
                       }}
-                      className="group relative aspect-square overflow-hidden rounded-[10px] transition-transform duration-300 hover:-translate-y-1"
+                      className="group relative aspect-square overflow-hidden rounded-[12px] border border-white/55 transition-transform duration-300 hover:-translate-y-1"
                     >
                       <img
                         src={thumb.src}
@@ -2318,8 +2317,8 @@ export default function App() {
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       {idx === 2 && (
-                        <div className="absolute inset-0 flex items-center justify-center bg-[#1d1a1c]/55 text-[22px] font-semibold text-white">
-                          +9
+                        <div className="absolute inset-0 flex items-center justify-center bg-[#1d1a1c]/52 text-[17px] font-semibold tracking-tight text-white backdrop-blur-[2px]">
+                          All 6
                         </div>
                       )}
                     </button>
@@ -2366,7 +2365,7 @@ export default function App() {
 
                 {/* Booking card */}
                 <div
-                  className={`detail-reveal mt-7 rounded-[18px] bg-white p-6 shadow-[0_18px_50px_rgba(90,50,40,0.12)] ${
+                  className={`detail-reveal glass-panel-strong mt-7 rounded-[22px] p-6 ${
                     detailBlocksShown ? 'is-shown' : ''
                   }`}
                   style={{ transitionDelay: '460ms' }}
@@ -2600,44 +2599,45 @@ export default function App() {
           onClick={() => setLightboxOpen(false)}
         >
           <div
-            className="relative w-full max-w-4xl rounded-2xl bg-white p-5 shadow-2xl"
+            className="glass-panel-strong relative w-full max-w-4xl rounded-[24px] p-5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
               <h3 className="font-gilda text-[22px] text-[#1d1a1c]">
-                {detailProperty.name} — Gallery
+                {detailProperty.name} — All Rooms Gallery
               </h3>
               <button
                 type="button"
                 aria-label="Close gallery"
                 onClick={() => setLightboxOpen(false)}
-                className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#f7d9c6]/50"
+                className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-white/60"
               >
                 <X size={18} />
               </button>
             </div>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <img
-                src={toHighResUrl(detailProperty.photo)}
-                alt={detailProperty.name}
-                referrerPolicy="no-referrer"
-                className="col-span-2 row-span-2 h-full w-full rounded-xl object-cover"
-              />
-              {INTERIOR_THUMBS.map((t) => (
-                <img
-                  key={t.src}
-                  src={t.src}
-                  alt={t.alt}
-                  referrerPolicy="no-referrer"
-                  className="aspect-square w-full rounded-xl object-cover"
-                />
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {PROPERTIES.map((room) => (
+                <div
+                  key={room.id}
+                  className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-white/50"
+                >
+                  <img
+                    src={room.photo}
+                    alt={room.name}
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div
+                    className="absolute inset-x-0 bottom-0 px-3 py-2 text-[12px] font-medium text-white"
+                    style={{
+                      background:
+                        'linear-gradient(180deg, transparent 0%, rgba(16,12,14,0.78) 100%)',
+                    }}
+                  >
+                    {room.name}
+                  </div>
+                </div>
               ))}
-              <img
-                src={PROPERTIES[1].photo}
-                alt="Riverside courtyard view"
-                referrerPolicy="no-referrer"
-                className="aspect-square w-full rounded-xl object-cover"
-              />
             </div>
           </div>
         </div>
@@ -2711,6 +2711,9 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {/* Floating Front Desk Live Chat Support */}
+      <LiveChatWidget />
     </div>
   );
 }
